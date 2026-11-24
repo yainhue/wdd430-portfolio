@@ -14,11 +14,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-      <ul className="flex items-center gap-3 flex-col m-5">
+    <div>
+      <ul className="flex gap-5 flex-row m-5 text-center items-center justify-center">
           <li><Link href="/projects/opensource">Open Source Projects</Link></li>
           <li><Link href="/projects/school">School Projects</Link></li>
-        {children}
+          <li><Link href="/projects/create">Create a Project</Link></li>
         </ul>    
-        
+        {children}
+        </div>
   );
 }

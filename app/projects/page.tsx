@@ -1,6 +1,26 @@
+import ProjectDisplay from "@/components/ProjectDisplay";
 import Link from "next/link";
 
-export default function Home() { 
+import { Suspense } from "react";
+
+// export default async function ProjectsPage(props: {
+//   searchParams?: Promise<{ query?: string; page?: string }>;
+// }) {
+//   const searchParams = await props.searchParams;
+//   const query = searchParams?.query || '';
+//   const currentPage = Number(searchParams?.page) || 1;
+
+// const projects = await fetchFilteredProjects(query, currentPage);
+
+export default async function ProjectsPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{
+    query?: string;
+    page?: string;
+  }>;
+}) {
+
   return (
     <main className="container mx-auto px-4 py-12">
       <section className="text-center py-12">
@@ -12,6 +32,12 @@ export default function Home() {
           <li><Link href="/api/projects/9">API Endpoint - GET Project ID 9</Link></li>
           </ul>
       </section>
+      <div>
+        <Suspense fallback={<p className="text-center text-2xl">Loading projects...</p>}>
+        <ProjectDisplay searchParams={searchParams}></ProjectDisplay>
+        </Suspense>
+      </div>
     </main>
   );
+
 }

@@ -7,7 +7,7 @@ export default function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Primary" className='flex gap-6'>
+    <nav aria-label="Primary" className='flex gap-6 justify-center items-center'>
       <Link
         href="/"
         className={pathname === '/' ? 'active' : ''}

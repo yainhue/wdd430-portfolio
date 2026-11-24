@@ -1,32 +1,122 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --foreground: #1e293b;
+
+  --primary: #1c398e;
+  --primary-hover: #264ab5;
+  --secondary: #4361ee;
+  --accent: #dbe4ff;
+
+  --border: #cbd5e1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --foreground: #f1f5f9;
+
+    --primary: #c6d4ff;
+    --primary-hover: #8aa5ff;
+    --secondary: #93c5fd;
+    --accent: #283f7e63;
+
+    --border: #334155;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  h1 {
+    @apply text-4xl font-bold;
+    color: var(--primary);
+  }
+
+  h2 {
+    @apply text-3xl font-semibold;
+    color: var(--primary);
+  }
+
+  h3 {
+    @apply text-2xl font-semibold;
+    color: var(--primary);
+  }
+
+  a {
+    color: var(--primary);
+  }
+
+  a:hover {
+    color: var(--primary-hover);
+  }
+
+  input,
+  textarea,
+  select {
+    @apply w-full rounded-lg px-3 py-2 border;
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--foreground);
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  button {
+    @apply rounded-lg px-4 py-2 font-medium cursor-pointer transition-colors;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl p-6 shadow-sm;
+    background: var(--surface);
+  }
+
+  .primary-button {
+    background: var(--primary);
+    color: white;
+  }
+
+  .primary-button:hover {
+    background: var(--primary-hover);
+  }
+
+  .secondary-button {
+    background: var(--accent);
+    color: var(--surface);
+  }
+
+  .secondary-button:hover {
+    filter: brightness(1.7);
+  }
+
+  .form-card {
+    @apply max-w-2xl mx-auto p-6 rounded-xl shadow-md;
+    background: var(--surface);
   }
 }
 
 @layer utilities {
   .active {
-    @apply text-indigo-200 underline;
+    @apply underline;
+    color: var(--secondary);
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

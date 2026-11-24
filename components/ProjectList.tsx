@@ -5,11 +5,13 @@ interface Project {
   description: string;
   technologies: string[];
   link?: string;
+  id: number;
 }
 
 interface ProjectListProps {
   projects: Project[];
 }
+
 
 export default function ProjectList({ projects }: ProjectListProps) {
   return (
